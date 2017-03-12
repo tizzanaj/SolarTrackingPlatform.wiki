@@ -1,0 +1,3 @@
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images/Servo.jpg)
+
+Standard servos are little DC motors that rotates 180 degrees. The way they work is by having a signal sent to them from a micro-controller, which in my case is an arduino. The servos have three wires, ground, 5 volt, and a signal wire. So what happens is the servo is powered and then the arduino can write a value to the servo telling it what position it should be at and or what degree it should be at. Being able to assign what degree the motors should be at it allowed me to easily move the platform and have them work in unison with the photo-resistors.
