@@ -1,0 +1,3 @@
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images/Photo-Resistor.jpg)
+
+Photo-resistors are a relatively simple concept. They work by having a resistance inside them that changes with the amount of light that hits them. So as more and more light hits the photo-resistor it causes the resistance to decrease causing the voltage that is read into the arduino to increase. By comparing the values of the five different photo-resistors it allows me to be able to tell the platform which way it needs to rotate in order to maximize efficiency.
