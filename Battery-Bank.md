@@ -1,3 +1,3 @@
 ![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images_Final/BatteryPack.jpg)
 
-The battery bank
+The battery bank is comprised of four EBL 18650 lithium ion batteries that each put out a maximum voltage of 4.2V and they each have 3000mAh. The battery bank uses four separate battery holders that are all lined up side by side shown above connecting all the negative terminals together and all the positive terminals together in order to put all four batteries in parallel to make the amperage as large as possible. When The batteries are fully charged the entire bank outputs around 7.5A at 4.2V. A switch has also been wired in to the positive led of the battery bank in order to shut off power to the entire system.
