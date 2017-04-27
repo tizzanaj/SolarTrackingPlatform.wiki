@@ -1,4 +1,4 @@
-**Initial setup**
+**Midterm Initial setup**
 
 First all the inputs and variables that are used need to be initialized and setup in order for them to work properly and so that all the values that are needed can be used anywhere in the code. The five analog pins are initialized and named to be able to easily tell which sensor the value is coming from. Then the servos need to be initialized so first the servo library is included in order for the servos to work properly. Then variables that will hold the values of the photo-resistors are initialized and also variables for the positions of the servos are also created. In order to read the values from the photo-resistors fast enough the baud rate was set at 115200 bits per second. Finally all the pins that are used are specified to be an input or output and the pins connected to the servo are attached in the code with the servo name.
 
@@ -115,3 +115,122 @@ This block of code checks everytime the for loop runs if the top value is now gr
        }
 
  Again as before with the north and south sensors this code is very similar to that of the west sensor except for some of the values are changed in order to rotate the other direction. Now all the coding is complete and it is time to see if it works.
+
+**Final Initial Setup**
+
+The same as in the midterm all of the inputs and variables needed to be initialized and setup so that they properly function throughout the code of the arduino. The big difference in the final code is that instead of using a ton of if statements and for loops, the code has been converted to a state machine that allows the system to function faster because there are no for loops to slow the system down. Overall it is much simpler to understand what is happening in the code because it has been optimized. The library for the lcd also needed to be included in order for the functions to work. In order for the state machine to work properly the cases also need to be initialized so they can be called at any given time when that case becomes true.
+
+    //initializes the five different states and assigns a value to each
+    const int STILL = 0;
+    const int NORTH = 1;
+    const int EAST = 2;
+    const int SOUTH = 3;
+    const int WEST = 4;
+
+**Controlling the servos with photo-resistors**
+
+This is the main difference in the entire code because essentially the code is now more efficient and has a lot less repetitive statements due to it being a state machine now.
+
+    switch (state)
+      {
+        //this state causes everything to remain constant until the condition is no longer true
+        case STILL:
+          if(top>north && top>east && top>south && top>west){
+            posX=posX;
+            posL=posL;
+            posR=posR;
+            myservoX.write(posX);
+            myservoL.write(posL);
+            myservoR.write(posR);
+            delay(40);
+          }  
+          else{
+            //allows the machine to move to the next state if this states condition doesn't hold
+            state = NORTH;
+          }
+          break;
+ 
+        case NORTH:
+          if(top<north && posL>=40 && posR<=140){
+            //increments the positions of the motors that case the platform to tilt north
+            posL = posL-1;
+            posR = posR+1;
+            myservoL.write(posL);
+            myservoR.write(posR);
+            //allows servos 60 miliseconds to rotate to the new position
+            delay(60);
+          }
+          else{
+            //allows the machine to move to the next state if this states condition doesn't hold
+            state = EAST;
+          }
+          break;
+ 
+        case EAST:
+            if(top<east){
+              //checks to see if the platform is tilted towards the south
+              //and if so the platform will begin to rotate counter-clockwise
+              if(posR <=90 && posL >=90){
+                posX = posX+1; 
+                myservoX.write(posX);
+                delay(40);
+            }
+            //has the platform rotate the other direction if the above condition isn't true
+            else{
+              posX = posX-1;
+              myservoX.write(posX);
+              delay(40);
+            }
+          }
+          else{
+            //allows the machine to move to the next state if this states condition doesn't hold
+            state = SOUTH;
+          }
+          break;
+ 
+        case SOUTH:
+          if(top<south && posL<=140 && posR>=40){
+            //increments the positions of the motors that case the platform to tilt south
+            posL = posL + 1;
+            posR = posR - 1;
+            myservoL.write(posL);
+            myservoR.write(posR);
+            delay(60);
+          }
+          else{
+            //allows the machine to move to the next state if this states condition doesn't hold
+            state = WEST;
+          }
+          break;
+ 
+        case WEST:
+          if(top<west){
+            //if the platform is pointing towards the south the platform will rotate clockwise
+            if(posR <=90 && posL >=90){
+              posX = posX - 1;
+              myservoX.write(posX);
+              delay(40);
+            }
+            //has the platform rotate the other direction if the above condition isn't true
+            else{
+              posX = posX + 1;
+              myservoX.write(posX);
+              delay(40);
+            }
+          }
+          else{
+            //allows the machine to move to the initial state if this states condition doesn't hold
+            state = STILL;
+          }
+          break;
+      }
+
+As seen throughout the entire code of the five different states there is no longer a reason to read the analog signals in each state to have it run properly now the analog values are just read at the beginning of the void loop allowing the process to be sped up significantly. By creating this stat machine the structure moves much more fluidly now and is not as jumpy as it used to be since it no longer has as many delays waiting for the code to execute everything. The last thing to do with the coding was to make it possible to read the voltage from the last analog pin and display it on an lcd. in order to calculate the voltage the following coded was fabricated:
+
+    volt = (volt/1023)*5;
+    //moves the cursor to the bottom row on the lcd
+    lcd.setCursor(4,1);
+    //sends the value of voltage to the lcd to be displayed
+    lcd.print(volt);
+
+This code not only calculates the voltage of the batteries but it also tells the arduino to send the value to the lcd display. The way the voltage is calculated is because the analog inputs return a value that ranges from 0 to 1023 so in order to find the actual voltage the value from the input is divided by 1023 and then multiplied by 5 in order to get it into the proper units.
