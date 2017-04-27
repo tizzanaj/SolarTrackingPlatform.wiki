@@ -1,1 +1,1 @@
-Welcome to the SolarTrackingPlatform wiki!
+Apparently Github doesn't like when you rename the home page to something else because it just continues to make a new one every time the name is changed. I've tried countless ways to avoid this but have come up empty handed. It's hopeless and this page will be here for an eternity.
