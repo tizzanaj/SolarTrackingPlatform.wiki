@@ -14,4 +14,8 @@ To make the structure move I used three standard servos that all the platform to
 
 Then in order to be able to tell where the sun is at any point what I did was create an array of five photo-resistors that were arranged in a spherical matter in order to receive the best performance.
 
-![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images/PlatformSensors.jpg) 
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images/PlatformSensors.jpg)
+
+**Final_Approach**
+
+Now that the first half of my project is complete of making a working platform that follows the sun it is now time to focus on the actual power harvesting system. By mounting the solar panels to the platform I was able to complete the wiring on the moving part of the structure. 
