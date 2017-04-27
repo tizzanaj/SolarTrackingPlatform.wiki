@@ -1,0 +1,3 @@
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images_Final/overallchargingsystem.jpg)
+
+In this image all the components used in the charging system are displayed. The voltage booster on the far left, then the battery charger and finally the battery bank. With these objects wired up correctly it allows for the batteries to be charged and also have the energy from them be harvested and used to power the system. The wire leaving the battery charger all the way to the right is a back up power source that can also be used to charge the batteries by simply connecting it to a phone charger block and plugging it into the wall.
