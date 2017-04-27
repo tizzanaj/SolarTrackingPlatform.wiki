@@ -1,0 +1,3 @@
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images_Final/Voltagestepper.JPG)
+
+This device is used because with all of the batteries in parallel the voltage only adds up to 4.2 volts which won't allow the components and the arduino to function properly. So in order to fix that what this device does is take the input voltage and transform it into a 5 volt output. This output is sent through a usb which is then plugged directly into the arduino. By using this chip it allows the lcd and arduino to get the power it needs to run properly.
