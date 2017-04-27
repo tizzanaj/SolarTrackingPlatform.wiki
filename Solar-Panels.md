@@ -1,0 +1,3 @@
+![](https://github.com/tizzanaj/SolarTrackingPlatform/blob/master/Images_Final/SolarPanels.JPG)
+
+Each of these solar panels outputs 5 volts and 2.5 watts with a maximum current of about 500mA. So in order to again maximize the current in this project these two solar panels were wired in parallel to raise the maximum amperage to approximately 1A. These two solar panels allow the solar energy from the sun to be harvested and turned into usable energy that is stored in the battery bank to use to power the system.
